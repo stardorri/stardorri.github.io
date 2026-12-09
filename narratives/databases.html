@@ -1,0 +1,575 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Databases | Angel Silva</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <nav class="container">
+            <a class="logo" href="../index.html">AS<span>.</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#projects">Projects</a>
+                <a href="../index.html#enhancements">Enhancements</a>
+                <a href="https://github.com/stardorri">GitHub</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="section">
+            <p class="eyebrow">03 / Enhancement Narrative</p>
+            <h1>Databases</h1>
+            <p>
+                CS 499 Computer Science Capstone |
+                Angel Silva | December 2026
+            </p>
+
+            <a class="button secondary" href="../index.html#enhancements">
+                Back to Portfolio
+            </a>
+        </section>
+
+        <section class="section">
+            <h2>1. Artifact Description</h2>
+
+            <p>
+                The artifact selected for this enhancement is my
+                Port-8080-Discovery-Test cybersecurity lab, originally
+                developed as a Python TCP port scanner before my
+                2026 computer science capstone. Its precise original
+                creation date is not documented.
+            </p>
+
+            <p>
+                The original scanner reports accessible ports without
+                retaining historical observations. This limitation
+                prevents users from comparing network behavior across
+                separate executions or maintaining investigation records.
+            </p>
+
+            <p>
+                During the database milestone, I preserved the original
+                scanner and reconstructed the earlier modular design
+                and event-prioritization features from my enhancement
+                narratives because the exact enhanced source files
+                were unavailable.
+            </p>
+
+            <p>
+                The final enhanced artifact, Network Exposure Monitor
+                v1.0.0, incorporates SQLite persistence, schema
+                migrations, historical analysis, investigative note
+                management, and an interactive reporting dashboard.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>2. Rationale, Skills, and Improvements</h2>
+
+            <p>
+                I selected this artifact because of its relevance to
+                my professional goal of becoming a Security Operations
+                Center (SOC) analyst. Historical observations allow
+                analysts to distinguish changes from established
+                network behavior and maintain records supporting
+                investigative decisions.
+            </p>
+
+            <h3>Relational Database Design</h3>
+
+            <p>
+                The application uses four related SQLite tables to
+                organize targets, scan sessions, port observations,
+                and analyst notes.
+            </p>
+
+            <div class="card-grid">
+
+                <article class="feature-card">
+                    <p class="eyebrow">Table 01</p>
+                    <h3>Targets</h3>
+                    <p>
+                        Stores unique target hosts and provides a
+                        consistent reference for historical scans.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <p class="eyebrow">Table 02</p>
+                    <h3>Scan Sessions</h3>
+                    <p>
+                        Records timestamped scan executions associated
+                        with individual targets.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <p class="eyebrow">Table 03</p>
+                    <h3>Observations</h3>
+                    <p>
+                        Stores port numbers, current and previous
+                        statuses, severity scores, and explanatory
+                        reasons.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <p class="eyebrow">Table 04</p>
+                    <h3>Analyst Notes</h3>
+                    <p>
+                        Associates investigation records and analyst
+                        conclusions with individual scan sessions.
+                    </p>
+                </article>
+
+            </div>
+
+            <p>
+                Primary keys, foreign keys, uniqueness constraints,
+                and validation constraints help maintain consistent
+                relationships between records. Cascading deletion
+                removes dependent observations and notes when their
+                associated scan session is deleted.
+            </p>
+
+            <h3>Schema Versioning and Migrations</h3>
+
+            <p>
+                The final implementation introduces explicit database
+                schema versioning using SQLite's user_version
+                mechanism. Migration routines upgrade supported
+                earlier database structures while preserving
+                existing historical records.
+            </p>
+
+            <p>
+                Transactional migrations help prevent partially
+                applied schema changes. The application also rejects
+                unsupported newer schema versions rather than
+                attempting to operate against an incompatible
+                database structure.
+            </p>
+
+            <p>
+                This enhancement demonstrates the importance of
+                maintaining compatibility as software evolves,
+                particularly when existing user data must remain
+                available after an application update.
+            </p>
+
+            <h3>Persistent and Explainable Findings</h3>
+
+            <p>
+                Each scan session stores observations alongside their
+                calculated severity scores, previous statuses, and
+                explanatory reasons. This preserves the context
+                supporting an investigative finding instead of
+                retaining only its numerical score.
+            </p>
+
+            <p>
+                Missing historical observations are treated as
+                unknown. Records originating from earlier database
+                versions can retain missing explanation fields
+                rather than being assigned unsupported historical
+                conclusions.
+            </p>
+
+            <h3>Analytical Queries and Indexing</h3>
+
+            <p>
+                The database supports historical session retrieval,
+                aggregate summaries, severity-based filtering,
+                status filtering, and target-specific queries.
+                These operations allow users to investigate stored
+                observations without manually reviewing every record.
+            </p>
+
+            <p>
+                SQL aggregation calculates metrics including total
+                observations, open ports, flagged observations,
+                maximum severity, and average severity.
+            </p>
+
+            <p>
+                Indexes support frequently used filtering operations
+                involving targets, timestamps, and severity scores.
+                Reproducible database benchmarks provide a method
+                for evaluating query performance and indexing
+                trade-offs.
+            </p>
+
+            <h3>Analyst Note Management</h3>
+
+            <p>
+                The final application allows analysts to create,
+                retrieve, edit, and delete investigation notes
+                associated with scan sessions.
+            </p>
+
+            <p>
+                This functionality supports documentation of
+                investigative findings, authorized network changes,
+                and decisions regarding whether additional action
+                is necessary.
+            </p>
+
+            <article class="feature-card">
+                <h3>Investigation Example</h3>
+                <p>
+                    Port 8081 was identified as a newly open and
+                    unexpected service. Investigation confirmed
+                    that it was an authorized temporary HTTP
+                    server used for controlled local testing.
+                    Investigation completed. No further action
+                    required.
+                </p>
+            </article>
+
+            <h3>Database Integrity and Security</h3>
+
+            <p>
+                Parameterized SQL queries separate user-provided
+                values from SQL statements, reducing SQL injection
+                risk. Transaction boundaries help maintain
+                consistency when storing scan sessions and their
+                associated observations.
+            </p>
+
+            <p>
+                Database integrity diagnostics provide visibility
+                into database health and schema compatibility.
+                Configurable retention controls allow older scan
+                sessions and dependent records to be removed when
+                they are no longer required.
+            </p>
+
+            <p>
+                The database is not encrypted. Appropriate
+                operating-system access controls remain necessary
+                to protect stored information. Analyst note editing
+                and deletion also do not constitute a complete
+                forensic audit trail.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>3. Database Integration and Reporting</h2>
+
+            <p>
+                The final Streamlit dashboard integrates persistent
+                database functionality with an interactive interface.
+                Users can browse historical scans, investigate
+                prioritized findings, manage analyst notes, and
+                inspect database health.
+            </p>
+
+            <div class="card-grid">
+
+                <article class="feature-card">
+                    <h3>Scan History</h3>
+                    <img
+                        src="../assets/images/scan-history.png"
+                        alt="Historical scan sessions and database records"
+                        style="width: 100%; border-radius: 8px;">
+                    <p>
+                        Browse stored sessions and inspect historical
+                        observations.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <h3>Analyst Notes</h3>
+                    <img
+                        src="../assets/images/analyst-notes.png"
+                        alt="Analyst investigation note management interface"
+                        style="width: 100%; border-radius: 8px;">
+                    <p>
+                        Maintain investigation records associated
+                        with individual scan sessions.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <h3>Database Health</h3>
+                    <img
+                        src="../assets/images/database-health.png"
+                        alt="Database inventory and integrity diagnostics"
+                        style="width: 100%; border-radius: 8px;">
+                    <p>
+                        Review database inventory, integrity
+                        diagnostics, and schema compatibility.
+                    </p>
+                </article>
+
+            </div>
+
+            <p>
+                These interfaces demonstrate how relational data
+                can support practical investigative workflows
+                rather than functioning solely as background
+                application storage.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>4. Course Outcomes and Coverage</h2>
+
+            <article class="feature-card">
+                <h3>Outcome 2 — Professional Communication</h3>
+                <p>
+                    Database documentation, structured findings,
+                    analyst notes, and dashboard reporting
+                    demonstrate my ability to communicate technical
+                    information in an organized and accessible
+                    manner.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <h3>Outcome 3 — Algorithmic Solutions</h3>
+                <p>
+                    Relational design, indexing, aggregate queries,
+                    and performance evaluation demonstrate
+                    informed decisions involving computational
+                    efficiency, storage requirements, and database
+                    design trade-offs.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <h3>Outcome 4 — Computing Practices</h3>
+                <p>
+                    SQLite integration, transactional operations,
+                    schema migrations, automated testing, and
+                    interactive reporting demonstrate the use of
+                    established computing practices to implement
+                    a practical software solution.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <h3>Outcome 5 — Security Mindset</h3>
+                <p>
+                    Parameterized queries, foreign key enforcement,
+                    validation constraints, retention controls,
+                    database integrity diagnostics, and authorized
+                    local scanning demonstrate the integration of
+                    security considerations throughout application
+                    development.
+                </p>
+            </article>
+
+            <p>
+                Outcome 1 remains an area for continued professional
+                development, particularly through collaboration,
+                constructive feedback, and communicating technical
+                decisions within multidisciplinary environments.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>5. Reflection on the Enhancement Process</h2>
+
+            <p>
+                The most important lesson from this enhancement
+                was that storing information requires more than
+                writing records to a file. Relationships,
+                transaction boundaries, validation, and deletion
+                behavior influence whether historical information
+                remains accurate and useful.
+            </p>
+
+            <p>
+                One challenge was balancing the value of historical
+                records against unnecessary data retention.
+                Cascading deletion and configurable retention
+                controls provide a structured mechanism for
+                removing outdated records while maintaining
+                relational consistency.
+            </p>
+
+            <p>
+                Another challenge was maintaining compatibility
+                as the database structure evolved. Implementing
+                schema migrations strengthened my understanding
+                of how applications can introduce new functionality
+                without unnecessarily discarding existing data.
+            </p>
+
+            <p>
+                Developing analytical queries also demonstrated
+                how database design affects the usefulness of
+                an application. Organizing and aggregating
+                observations allows users to identify meaningful
+                patterns without manually processing every
+                historical record.
+            </p>
+
+            <p>
+                This enhancement strengthened my understanding
+                of relational databases, SQL, application
+                integration, data integrity, and secure development.
+                It also demonstrated how persistent information
+                supports investigative workflows relevant to
+                security operations.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>6. Verification and Final Results</h2>
+
+            <p>
+                During the original database milestone, I verified
+                persistence using Python 3.12.4 on Windows.
+                An initial scan of 127.0.0.1 on port 8080 recorded
+                a closed_or_filtered status with a severity
+                score of zero.
+            </p>
+
+            <p>
+                After starting an authorized temporary local HTTP
+                server, a subsequent scan recorded an open status
+                with a severity score of 50. Both timestamped
+                sessions remained available in the same SQLite
+                database across separate executions.
+            </p>
+
+            <div class="card-grid">
+
+                <article class="feature-card">
+                    <p class="eyebrow">Initial Scan</p>
+                    <h3>Severity: 0</h3>
+                    <p>
+                        Port 8080 was recorded as closed or filtered.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <p class="eyebrow">Subsequent Scan</p>
+                    <h3>Severity: 50</h3>
+                    <p>
+                        Port 8080 became open after starting an
+                        authorized local HTTP server.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <p class="eyebrow">Persistence</p>
+                    <h3>Verified</h3>
+                    <p>
+                        Both scan sessions remained available
+                        for historical comparison.
+                    </p>
+                </article>
+
+            </div>
+
+            <p>
+                The original database milestone passed ten
+                automated tests. Following subsequent enhancements,
+                the final Network Exposure Monitor v1.0.0 passed
+                all 161 automated tests across the application.
+            </p>
+
+            <p>
+                Database-related tests cover persistence, parameter
+                binding, foreign key enforcement, transaction
+                rollback, retention, schema migrations, analytical
+                queries, note management, and integrity validation.
+            </p>
+
+            <p>
+                The final dashboard was also manually verified
+                through controlled local scans, historical
+                investigation, analyst note creation, editing
+                and deletion, and database health inspection.
+            </p>
+
+            <p>
+                The repository includes reproducible database
+                benchmarks and recorded results. These measurements
+                are specific to the development environment and
+                benchmark workload and should not be interpreted
+                as universal performance guarantees.
+            </p>
+
+            <p>
+                SQLite remains appropriate for this small local
+                application. A production deployment would require
+                additional evaluation of access control, encryption,
+                auditing, concurrency, and operational requirements.
+            </p>
+
+            <div class="card-grid">
+
+                <article class="feature-card">
+                    <h3>Original Artifact</h3>
+                    <a class="button secondary"
+                       href="https://github.com/stardorri/Port-8080-Discovery-Test/tree/v1.0.0/original">
+                        View Original Code
+                    </a>
+                </article>
+
+                <article class="feature-card">
+                    <h3>Database Implementation</h3>
+                    <a class="button secondary"
+                       href="https://github.com/stardorri/Port-8080-Discovery-Test/blob/v1.0.0/enhanced/database.py">
+                        View Database Code
+                    </a>
+                </article>
+
+                <article class="feature-card">
+                    <h3>Database Schema</h3>
+                    <a class="button secondary"
+                       href="https://github.com/stardorri/Port-8080-Discovery-Test/blob/v1.0.0/enhanced/schema.sql">
+                        View SQL Schema
+                    </a>
+                </article>
+
+                <article class="feature-card">
+                    <h3>Schema Migrations</h3>
+                    <a class="button secondary"
+                       href="https://github.com/stardorri/Port-8080-Discovery-Test/blob/v1.0.0/enhanced/migrations.py">
+                        View Migration Code
+                    </a>
+                </article>
+
+                <article class="feature-card">
+                    <h3>Performance Benchmarks</h3>
+                    <a class="button secondary"
+                       href="https://github.com/stardorri/Port-8080-Discovery-Test/tree/v1.0.0/benchmarks">
+                        View Benchmarks
+                    </a>
+                </article>
+
+                <article class="feature-card">
+                    <h3>Final Release</h3>
+                    <a class="button secondary"
+                       href="https://github.com/stardorri/Port-8080-Discovery-Test/releases/tag/v1.0.0">
+                        View Version 1.0.0
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Angel Silva | Computer Science Portfolio</p>
+            <p>Southern New Hampshire University</p>
+            <a href="../index.html">Return to Portfolio</a>
+        </div>
+    </footer>
+
+</body>
+</html>

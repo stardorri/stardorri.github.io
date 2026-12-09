@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Design and Engineering | Angel Silva</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="site-header">
+    <nav class="container navigation">
+        <a class="logo" href="../index.html">AS<span>.</span></a>
+        <div class="nav-links">
+            <a href="../index.html">Back to Portfolio</a>
+            <a href="https://github.com/stardorri/Port-8080-Discovery-Test">Repository</a>
+        </div>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="section">
+        <p class="eyebrow">01 / Enhancement Narrative</p>
+        <h2>Software Design and Engineering</h2>
+        <p class="section-description">
+            Angel Silva | CS 499 Computer Science Capstone |
+            Southern New Hampshire University
+        </p>
+
+        <div class="tags">
+            <span>Python</span>
+            <span>Software Architecture</span>
+            <span>Automated Testing</span>
+            <span>Secure Development</span>
+            <span>Streamlit</span>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>1. Artifact Description</h2>
+
+        <p>
+            The artifact selected for this enhancement is a Python TCP
+            port scanner associated with my Port-8080-Discovery-Test
+            cybersecurity lab. The original lab focused on identifying
+            an HTTP service on port 8080 in a host-only virtual network
+            using Python and Nmap.
+        </p>
+
+        <p>
+            The original artifact consisted of a short, standalone
+            Python script that accepted a target address and port range,
+            attempted TCP connections, displayed open ports, and reported
+            elapsed execution time. The lab predates my CS 499 capstone,
+            although its exact original creation date is not documented.
+            I selected it for enhancement during the 2026 capstone course.
+        </p>
+
+        <p>
+            Through the capstone enhancement process, the original script
+            evolved into Network Exposure Monitor, a local network
+            exposure monitoring and investigative analysis application.
+            The completed artifact is available as version 1.0.0.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2>2. Rationale, Skills, and Improvements</h2>
+
+        <p>
+            I selected this artifact because it connects software
+            development with network visibility and defensive
+            investigation, both of which are relevant to my career goal
+            of becoming a Security Operations Center (SOC) analyst.
+            The original implementation demonstrated fundamental
+            programming concepts but lacked the modularity, validation,
+            structured reporting, and automated testing necessary for
+            reliable reuse.
+        </p>
+
+        <p>
+            The enhanced application separates scanning, data modeling,
+            analysis, database operations, and user interfaces into
+            distinct components. This modular architecture improves
+            maintainability and allows individual components to be
+            tested and modified independently.
+        </p>
+
+        <p>
+            I introduced immutable Python dataclasses to represent port
+            observations, analytical findings, and scoring policies.
+            These models provide consistent data structures that can
+            be reused throughout the application. Compatibility with
+            earlier tuple-based interfaces was also maintained where
+            appropriate.
+        </p>
+
+        <p>
+            The command-line interface was redesigned using argparse,
+            providing structured JSON output, dedicated command handlers,
+            input validation, and controlled error reporting.
+        </p>
+
+        <p>
+            Security was incorporated directly into the application
+            design. Scanning is restricted to numeric IPv4 loopback
+            addresses, port numbers must fall within valid bounds,
+            and individual scans are limited to 128 ports. Socket
+            errors are handled without unnecessarily terminating the
+            application.
+        </p>
+
+        <p>
+            I also extended the application with a six-page Streamlit
+            dashboard that supports interactive scanning, historical
+            analysis, findings investigation, analyst note management,
+            and database integrity diagnostics. The dashboard provides
+            a more accessible interface while reusing the underlying
+            application components.
+        </p>
+
+        <p>
+            Automated regression testing was expanded throughout
+            development. The completed application passed all 161
+            automated tests during final verification, covering
+            functionality across all three enhancement categories.
+        </p>
+
+        <div class="metrics">
+            <div class="metric">
+                <strong>161</strong>
+                <span>Passing Tests</span>
+            </div>
+            <div class="metric">
+                <strong>6</strong>
+                <span>Dashboard Pages</span>
+            </div>
+            <div class="metric">
+                <strong>128</strong>
+                <span>Maximum Ports per Scan</span>
+            </div>
+            <div class="metric">
+                <strong>1.0.0</strong>
+                <span>Stable Release</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>3. Course Outcomes and Updated Coverage</h2>
+
+        <h3>Outcome 2 — Professional Communication</h3>
+        <p>
+            This enhancement demonstrates professional communication
+            through technical documentation, structured command-line
+            reporting, dashboard visualizations, release notes, and
+            enhancement narratives. These resources communicate the
+            application's functionality to both technical and
+            nontechnical audiences.
+        </p>
+
+        <h3>Outcome 4 — Computing Practices and Solutions</h3>
+        <p>
+            The project applies modular software architecture,
+            object-oriented data modeling, reusable interfaces,
+            automated testing, and version control to deliver a
+            practical computing solution. Python standard-library
+            components and Streamlit were selected to support the
+            application's functional and usability requirements.
+        </p>
+
+        <h3>Outcome 5 — Security Mindset</h3>
+        <p>
+            Security considerations influenced the design throughout
+            development. Target restrictions, bounded port ranges,
+            authorization confirmation, input validation, and controlled
+            exception handling reduce the potential for unintended use
+            and improve application reliability.
+        </p>
+
+        <p>
+            The completed algorithms and database enhancements further
+            support the broader course outcomes through efficient
+            historical comparisons, explainable severity scoring,
+            persistent storage, and database integrity validation.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2>4. Reflection on the Enhancement Process</h2>
+
+        <p>
+            One of the most important lessons from this enhancement
+            was that improving software requires more than adding
+            functionality. A maintainable application depends on clear
+            responsibilities, consistent data structures, predictable
+            interfaces, and reliable verification.
+        </p>
+
+        <p>
+            Separating validation from network operations made it
+            possible to test authorization rules independently.
+            Structured observations also allowed scanning results to
+            be reused by the analysis engine, database layer, and
+            graphical interface without duplicating network logic.
+        </p>
+
+        <p>
+            Another challenge was balancing functionality with safe
+            operational boundaries. Restricting the scanner to IPv4
+            loopback addresses intentionally limits its capabilities,
+            but establishes a predictable environment for authorized
+            local testing.
+        </p>
+
+        <p>
+            I also learned the importance of accurately communicating
+            technical uncertainty. An unsuccessful TCP connection
+            does not necessarily establish whether a port is closed
+            or filtered. The application therefore uses the combined
+            status closed_or_filtered and distinguishes socket
+            exceptions using an unknown status.
+        </p>
+
+        <p>
+            The development process reinforced the value of incremental
+            testing and version control. Enhancements were organized
+            into separate Git branches, verified through regression
+            testing, and merged into the main branch. Version tags
+            documented major stages of development and provided
+            identifiable project milestones.
+        </p>
+
+        <p>
+            This experience strengthened my understanding of software
+            engineering as a discipline that combines implementation,
+            testing, documentation, security, and maintainability.
+            These skills are directly relevant to my professional
+            interests in cybersecurity and security operations.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2>5. Verification and Future Development</h2>
+
+        <p>
+            The final application was verified using automated tests
+            and controlled local demonstrations. Manual dashboard
+            testing included scanning, reviewing historical results,
+            investigating findings, managing analyst notes, and
+            checking database integrity.
+        </p>
+
+        <p>
+            Network Exposure Monitor remains an educational tool for
+            authorized local testing rather than a production-grade
+            security monitoring platform. Future development could
+            include additional interface testing, improved reporting,
+            and more comprehensive operational documentation.
+        </p>
+
+        <div class="actions">
+            <a class="button primary"
+               href="https://github.com/stardorri/Port-8080-Discovery-Test">
+                View Repository
+            </a>
+
+            <a class="button secondary"
+               href="https://github.com/stardorri/Port-8080-Discovery-Test/releases/tag/v1.0.0">
+                View Final Release
+            </a>
+
+            <a class="button secondary" href="../index.html">
+                Return to Portfolio
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>Angel Silva | Computer Science Portfolio</p>
+        <p>Southern New Hampshire University</p>
+    </div>
+</footer>
+
+</body>
+</html>

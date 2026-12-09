@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithms and Data Structures | Angel Silva</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <nav class="container">
+            <a class="logo" href="../index.html">AS<span>.</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#projects">Projects</a>
+                <a href="../index.html#enhancements">Enhancements</a>
+                <a href="https://github.com/stardorri">GitHub</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="section">
+            <p class="eyebrow">02 / Enhancement Narrative</p>
+            <h1>Algorithms and Data Structures</h1>
+            <p>
+                CS 499 Computer Science Capstone |
+                Angel Silva | December 2026
+            </p>
+
+            <a class="button secondary" href="../index.html#enhancements">
+                Back to Portfolio
+            </a>
+        </section>
+
+        <section class="section">
+            <h2>1. Artifact Description</h2>
+
+            <p>
+                The artifact selected for this enhancement is my
+                Port-8080-Discovery-Test cybersecurity lab, originally
+                developed as a short Python TCP port scanner for identifying
+                accessible ports within a controlled laboratory environment.
+                The original artifact predates my 2026 computer science
+                capstone, although its precise creation date is not documented.
+            </p>
+
+            <p>
+                The original implementation prompts the user for a target
+                and port range, attempts sequential TCP connections, and
+                reports open ports. While functional as an introductory
+                networking exercise, it lacks historical comparisons,
+                analytical prioritization, and structured findings.
+            </p>
+
+            <p>
+                The enhanced artifact, Network Exposure Monitor v1.0.0,
+                transforms this introductory scanner into a local network
+                exposure monitoring and investigative analysis application.
+                The original implementation remains preserved for comparison.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>2. Rationale, Skills, and Improvements</h2>
+
+            <p>
+                I selected this artifact because it connects algorithmic
+                problem-solving with my professional goal of becoming a
+                Security Operations Center (SOC) analyst. Security analysts
+                must evaluate observations, identify meaningful changes,
+                and prioritize findings for further investigation.
+            </p>
+
+            <h3>Dictionary-Based Historical Comparisons</h3>
+
+            <p>
+                The enhanced application indexes previous observations
+                using a dictionary keyed by host and port. This allows
+                historical statuses to be retrieved in expected constant
+                time after constructing the index, avoiding repeated
+                linear searches through previous observations.
+            </p>
+
+            <p>
+                For n historical observations and m current observations,
+                repeated linear searching has a worst-case time complexity
+                of O(nm). Dictionary construction and comparison reduce
+                the expected time complexity to O(n + m), with O(n)
+                additional space for the historical index.
+            </p>
+
+            <h3>Explainable Severity Scoring</h3>
+
+            <p>
+                The application evaluates observations using a configurable
+                scoring policy. Each finding contains its severity score,
+                previous status, current status, and explanatory reasons.
+            </p>
+
+            <div class="card-grid">
+
+                <article class="feature-card">
+                    <p class="eyebrow">50 Points</p>
+                    <h3>Newly Open Service</h3>
+                    <p>
+                        A previously closed or filtered port becomes open.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <p class="eyebrow">20 Points</p>
+                    <h3>Unexpected Open Service</h3>
+                    <p>
+                        An open port is not included in the expected-port list.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <p class="eyebrow">10 Points</p>
+                    <h3>Newly Unavailable Service</h3>
+                    <p>
+                        A previously open port becomes closed or filtered.
+                    </p>
+                </article>
+
+            </div>
+
+            <p>
+                These default scoring rules can combine. For example,
+                a newly open and unexpected service receives a score of 70.
+                Missing historical observations are treated as unknown
+                rather than automatically classified as newly opened.
+                Scores represent investigative priorities, not probabilities
+                of malicious activity.
+            </p>
+
+            <h3>Heap-Based Prioritization and Top-K Retrieval</h3>
+
+            <p>
+                A heap-based priority queue organizes findings so that
+                higher-severity observations are presented first.
+                Deterministic tie-breaking provides consistent ordering
+                when multiple findings have identical scores.
+            </p>
+
+            <p>
+                The final implementation also supports Top-K retrieval
+                using Python's heapq.nsmallest function with a priority
+                key. This allows callers to retrieve a limited number
+                of the highest-priority findings without fully ordering
+                every finding.
+            </p>
+
+            <p>
+                For f findings, full heap-based ranking requires
+                O(f log f) time. When k is small relative to f,
+                Top-K selection requires O(f log k) time for k greater
+                than one, with O(k) selection storage in addition to
+                the historical observation index.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>3. Performance Evaluation</h2>
+
+            <p>
+                I developed reproducible benchmarks using synthetic
+                datasets to evaluate execution time and memory trade-offs.
+                The final algorithm benchmark used 10,000 observations,
+                1,000 historical lookups, a Top-K limit of 10, and
+                five timing repetitions.
+            </p>
+
+            <div class="card-grid">
+
+                <article class="feature-card">
+                    <p class="eyebrow">Historical Lookups</p>
+                    <h3>174.53x Speedup</h3>
+                    <p>
+                        Linear search: 0.179081 seconds.
+                        Dictionary indexing and lookup: 0.001026 seconds.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <p class="eyebrow">Priority Retrieval</p>
+                    <h3>1.78x Speedup</h3>
+                    <p>
+                        Full analysis: 0.026859 seconds.
+                        Top-K analysis: 0.015049 seconds.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <p class="eyebrow">Memory Efficiency</p>
+                    <h3>77.67% Reduction</h3>
+                    <p>
+                        Top-K analysis reduced peak traced memory
+                        from 3763.93 KiB to 840.37 KiB.
+                    </p>
+                </article>
+
+            </div>
+
+            <p>
+                Dictionary indexing introduced an additional memory cost
+                of approximately 834.46 KiB compared with linear searching.
+                This illustrates the trade-off between execution speed
+                and memory consumption.
+            </p>
+
+            <p>
+                The benchmarks included correctness checks to verify that
+                dictionary lookups matched linear-search results and that
+                Top-K results matched the corresponding portion of the
+                full ranking.
+            </p>
+
+            <p>
+                These measurements are specific to the development
+                environment and synthetic workload. They do not represent
+                universal performance guarantees or live network scanning
+                speeds. The synthetic dataset exceeds the application's
+                authorized live scan limit of 128 ports per scan.
+            </p>
+
+            <a class="button secondary"
+               href="https://github.com/stardorri/Port-8080-Discovery-Test/tree/v1.0.0/benchmarks">
+                View Benchmark Documentation
+            </a>
+        </section>
+
+        <section class="section">
+            <h2>4. Course Outcomes and Coverage</h2>
+
+            <article class="feature-card">
+                <h3>Outcome 3 — Algorithmic Solutions</h3>
+                <p>
+                    This enhancement demonstrates my ability to design
+                    and evaluate algorithmic solutions using appropriate
+                    data structures. Dictionary indexing, heap-based
+                    prioritization, Top-K retrieval, complexity analysis,
+                    and reproducible benchmarks provide evidence of
+                    informed algorithmic decision-making.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <h3>Outcome 4 — Computing Practices</h3>
+                <p>
+                    The application demonstrates the use of established
+                    computing practices through structured data models,
+                    automated regression testing, reproducible performance
+                    evaluation, and integration with persistent storage
+                    and an interactive dashboard.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <h3>Outcome 5 — Security Mindset</h3>
+                <p>
+                    Security considerations are incorporated through
+                    IPv4 loopback-only target validation, bounded scan
+                    ranges, explicit handling of uncertain observations,
+                    and transparent scoring rules. The application avoids
+                    treating an open port or a high severity score as
+                    definitive evidence of malicious activity.
+                </p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2>5. Reflection on the Enhancement Process</h2>
+
+            <p>
+                The most important lesson from this enhancement was that
+                selecting an appropriate data structure affects both the
+                efficiency and practical usefulness of an application.
+                I learned to define stable observation keys, distinguish
+                missing historical information from actual status changes,
+                and prioritize findings using explainable rules.
+            </p>
+
+            <p>
+                One challenge was avoiding misleading security conclusions.
+                An open port does not independently indicate an attack,
+                and a failed TCP connection cannot reliably distinguish
+                between a closed and filtered port. I addressed these
+                limitations through explicit status labels, documented
+                scoring rules, and automated tests.
+            </p>
+
+            <p>
+                Performance evaluation also strengthened my understanding
+                of engineering trade-offs. Although dictionary indexing
+                substantially improved lookup performance, it required
+                additional memory. Top-K retrieval demonstrated how
+                limiting the requested output can improve efficiency
+                when only the highest-priority findings are needed.
+            </p>
+
+            <p>
+                These experiences strengthened my ability to justify
+                technical decisions using measurable evidence rather than
+                assumptions. They also helped me understand how algorithmic
+                design supports investigative workflows relevant to my
+                intended career in security operations.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>6. Verification and Final Results</h2>
+
+            <p>
+                The original milestone implementation passed seven
+                automated tests. Following subsequent enhancements and
+                integration, the final Network Exposure Monitor v1.0.0
+                passed all 161 automated tests across the application.
+            </p>
+
+            <p>
+                Algorithm-specific tests evaluate severity calculations,
+                combined scoring rules, missing historical observations,
+                deterministic ordering, configurable policies, invalid
+                inputs, and Top-K correctness.
+            </p>
+
+            <p>
+                The final release includes the original artifact,
+                enhanced source code, benchmark documentation, recorded
+                test results, persistent database functionality, and
+                an interactive dashboard. The application remains
+                restricted to authorized local laboratory testing.
+            </p>
+
+            <div class="card-grid">
+
+                <article class="feature-card">
+                    <h3>Original Artifact</h3>
+                    <a class="button secondary"
+                       href="https://github.com/stardorri/Port-8080-Discovery-Test/tree/v1.0.0/original">
+                        View Original Code
+                    </a>
+                </article>
+
+                <article class="feature-card">
+                    <h3>Enhanced Artifact</h3>
+                    <a class="button secondary"
+                       href="https://github.com/stardorri/Port-8080-Discovery-Test/blob/v1.0.0/enhanced/analysis.py">
+                        View Analysis Code
+                    </a>
+                </article>
+
+                <article class="feature-card">
+                    <h3>Final Release</h3>
+                    <a class="button secondary"
+                       href="https://github.com/stardorri/Port-8080-Discovery-Test/releases/tag/v1.0.0">
+                        View Version 1.0.0
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Angel Silva | Computer Science Portfolio</p>
+            <p>Southern New Hampshire University</p>
+            <a href="../index.html">Return to Portfolio</a>
+        </div>
+    </footer>
+
+</body>
+</html>
